@@ -1,0 +1,92 @@
+package ordenamientos;
+
+import java.util.Random;
+
+public class OrdenamientosAbraham {
+
+    // Método principal
+    public static void main(String[] args) {
+        int[] vector = new int[10];
+        Random random = new Random();
+
+        // Llenar el vector con números aleatorios entre 0 y 100
+        for (int i = 0; i < vector.length; i++) {
+            vector[i] = random.nextInt(101);
+        }
+
+        System.out.println("=== ORDEN ORIGINAL ===");
+        mostrarVector(vector);
+
+        // Clonar el vector para no alterar el original
+        int[] burbujaAsc = vector.clone();
+        int[] quickDesc = vector.clone();
+
+        // Aplicar métodos de ordenamiento
+        burbujaAscendente(burbujaAsc);
+        quicksortDescendente(quickDesc, 0, quickDesc.length - 1);
+
+        System.out.println("\n=== ORDEN ASCENDENTE (Burbuja) ===");
+        mostrarVector(burbujaAsc);
+
+        System.out.println("\n=== ORDEN DESCENDENTE (Quicksort) ===");
+        mostrarVector(quickDesc);
+    }
+
+    // Método Burbuja ascendente (menor a mayor)
+    public static void burbujaAscendente(int[] arreglo) {
+        int n = arreglo.length;
+        boolean cambio;
+        for (int i = 0; i < n - 1; i++) {
+            cambio = false;
+            for (int j = 0; j < n - 1 - i; j++) {
+                if (arreglo[j] > arreglo[j + 1]) {
+                    // Intercambio
+                    int temp = arreglo[j];
+                    arreglo[j] = arreglo[j + 1];
+                    arreglo[j + 1] = temp;
+                    cambio = true;
+                }
+            }
+            // Si no hubo cambios, el arreglo ya está ordenado
+            if (!cambio) break;
+        }
+    }
+
+    // Método Quicksort descendente (mayor a menor)
+    public static void quicksortDescendente(int[] arreglo, int inicio, int fin) {
+        if (inicio < fin) {
+            int pivote = particionDescendente(arreglo, inicio, fin);
+            quicksortDescendente(arreglo, inicio, pivote - 1);
+            quicksortDescendente(arreglo, pivote + 1, fin);
+        }
+    }
+
+    private static int particionDescendente(int[] arreglo, int inicio, int fin) {
+        int pivote = arreglo[fin];
+        int i = inicio - 1;
+
+        for (int j = inicio; j < fin; j++) {
+            // Cambiar el signo para que sea descendente
+            if (arreglo[j] > pivote) {
+                i++;
+                int temp = arreglo[i];
+                arreglo[i] = arreglo[j];
+                arreglo[j] = temp;
+            }
+        }
+
+        int temp = arreglo[i + 1];
+        arreglo[i + 1] = arreglo[fin];
+        arreglo[fin] = temp;
+
+        return i + 1;
+    }
+
+    // Método para mostrar el vector en pantalla
+    public static void mostrarVector(int[] arreglo) {
+        for (int num : arreglo) {
+            System.out.print(num + " ");
+        }
+        System.out.println();
+    }
+}
